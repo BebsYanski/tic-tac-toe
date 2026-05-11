@@ -1,9 +1,22 @@
-function Square(){
-    return(
-        <button>
-            This is a square
-        </button>
-    )
+type Player = "X" | "O" | null;
+type SquareProps = {
+  value: Player;
+  onClick: () => void;
+  winner?: Player;
+};
+
+function Square({ value, onClick, winner }: SquareProps) {
+  if (!value) {
+    return (
+      <button
+        onClick={onClick}
+        disabled={Boolean(winner)}
+        className="square"
+      ></button>
+    );
+  }
+  //   return <button className="square">{value}</button>;
+  return <button onClick={onClick}>{value}</button>;
 }
 
 export default Square;
