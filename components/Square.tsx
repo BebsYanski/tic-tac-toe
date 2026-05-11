@@ -1,4 +1,4 @@
-type Player = "X" | "O" | null;
+type Player = "x" | "o" | "draw" | null;
 type SquareProps = {
   value: Player;
   onClick: () => void;
