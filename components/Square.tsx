@@ -16,7 +16,11 @@ function Square({ value, onClick, winner }: SquareProps) {
     );
   }
   //   return <button className="square">{value}</button>;
-  return <button onClick={onClick}>{value}</button>;
+  return (
+    <button disabled={value} className={`square square_${value.toLowerCase()}`}>
+      {value}
+    </button>
+  );
 }
 
 export default Square;
